@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Glass Base Colors -->
+    <color name="glass_surface">#F5F5F5E6</color> <!-- 90% opacity white -->
+    <color name="glass_surface_dark">#1A1A1ADD</color> <!-- 87% opacity dark -->
+    <color name="glass_tint">#10B98115</color> <!-- Gemma green tint 8% -->
+    <color name="glass_border">#FFFFFF33</color> <!-- White 20% opacity -->
+    <color name="glass_border_dark">#00000033</color> <!-- Black 20% opacity -->
+    
+    <!-- Gradient Overlays -->
+    <color name="gradient_start">#10B98108</color> <!-- 5% green -->
+    <color name="gradient_end">#7C3AED08</color> <!-- 5% purple -->
+    
+    <!-- Frosted Backgrounds -->
+    <color name="frost_white">#FFFFFFCC</color> <!-- 80% white -->
+    <color name="frost_black">#000000AA</color> <!-- 67% black -->
+    
+    <!-- Vibrant Accents (for CTAs) -->
+    <color name="accent_emerald">#10B981</color>
+    <color name="accent_purple">#7C3AED</color>
+    <color name="accent_amber">#F59E0B</color>
+    
+    <!-- Basic Colors -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
