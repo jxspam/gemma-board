@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clipboardai.data.ClipboardCategory
 import com.clipboardai.data.ClipboardEntity
-import com.clipboardai.ui.components.SwipeableClipboardCard
+import com.clipboardai.ui.components.SimpleSwipeableCard
 import com.clipboardai.ui.viewmodels.MainViewModel
 import com.clipboardai.ui.viewmodels.SortOrder
 import kotlinx.coroutines.launch
@@ -40,13 +40,20 @@ fun MainScreenV2(
     onNavigateToSettings: () -> Unit = {}
 ) {
     var selectedTab by remember { mutableStateOf(0) }
-    val clipboardItems by mainViewModel.clipboardItems.observeAsState(emptyList())
+    val clipboardItems by mainViewModel.clipboardItems.collectAsStateWithLifecycle()
     val isLoading by mainViewModel.isLoading.observeAsState(false)
     val scope = rememberCoroutineScope()
     
-    // Refresh items when screen loads
+    // Refresh items when screen loads and resumes
     LaunchedEffect(Unit) {
         mainViewModel.refreshItems()
+    }
+    
+    // Keep refreshing periodically when visible
+    LaunchedEffect(selectedTab) {
+        if (selectedTab == 0) {
+            mainViewModel.refreshItems()
+        }
     }
 
     Scaffold(
@@ -322,7 +329,7 @@ fun ClipboardHistoryTab(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(clipboardItems, key = { it.id }) { item ->
-                    SwipeableClipboardCard(
+                    SimpleSwipeableCard(
                         item = item,
                         onClick = { onItemClick(item.id) },
                         onDelete = { onDeleteItem(item.id) },

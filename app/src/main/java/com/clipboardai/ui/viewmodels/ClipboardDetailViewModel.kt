@@ -60,19 +60,19 @@ class ClipboardDetailViewModel(
         _isProcessingAI.value = true
         _aiResponse.value = ""
         
-        viewModelScope.launch {
-            try {
-                val prompt = buildAIPrompt(text, userQuery)
-                val response = gemmaModel.generateText(prompt)
-                _aiResponse.value = response
-                _errorMessage.value = null
-            } catch (e: Exception) {
-                _errorMessage.value = "AI processing failed: ${e.message}"
-                _aiResponse.value = ""
-            } finally {
-                _isProcessingAI.value = false
-            }
-        }
+        // viewModelScope.launch {
+        //     try {
+        //         val prompt = buildAIPrompt(text, userQuery)
+        //         val response = gemmaModel.generateText(prompt)
+        //         _aiResponse.value = response
+        //         _errorMessage.value = null
+        //     } catch (e: Exception) {
+        //         _errorMessage.value = "AI processing failed: ${e.message}"
+        //         _aiResponse.value = ""
+        //     } finally {
+        //         _isProcessingAI.value = false
+        //     }
+        // }
     }
     
     private fun buildAIPrompt(text: String, userQuery: String): String {

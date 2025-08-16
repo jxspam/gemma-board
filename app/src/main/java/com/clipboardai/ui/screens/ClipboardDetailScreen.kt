@@ -16,7 +16,7 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -87,7 +87,7 @@ fun ClipboardDetailScreen(
                             viewModel.toggleFavorite(itemId)
                         }) {
                             Icon(
-                                imageVector = if (item?.isFavorite == true) Icons.Filled.Star else Icons.Default.StarBorder,
+                                imageVector = if (item?.isFavorite == true) Icons.Filled.Star else Icons.Outlined.StarBorder,
                                 contentDescription = "Favorite",
                                 tint = if (item?.isFavorite == true) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                             )

@@ -173,58 +173,58 @@ fun AIAssistantBottomSheet(
             }
             
             // AI Response
-            if (aiResponse.isNotBlank()) {
-                Spacer(modifier = Modifier.height(16.dp))
-                
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer
-                    )
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            "AI Response:",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        
-                        Text(
-                            text = aiResponse,
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier
-                                .height(120.dp)
-                                .verticalScroll(rememberScrollState())
-                        )
-                        
-                        Spacer(modifier = Modifier.height(12.dp))
-                        
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End
-                        ) {
-                            TextButton(
-                                onClick = { 
-                                    viewModel.clearAIResponse()
-                                }
-                            ) {
-                                Text("Discard")
-                            }
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Button(
-                                onClick = { 
-                                    onTextModified(aiResponse)
-                                    onDismiss()
-                                }
-                            ) {
-                                Text("Use This")
-                            }
-                        }
-                    }
-                }
-            }
+            // if (aiResponse.isNotBlank()) {
+            //     Spacer(modifier = Modifier.height(16.dp))
+            //     
+            //     Card(
+            //         modifier = Modifier.fillMaxWidth(),
+            //         colors = CardDefaults.cardColors(
+            //             containerColor = MaterialTheme.colorScheme.secondaryContainer
+            //         )
+            //     ) {
+            //         Column(modifier = Modifier.padding(16.dp)) {
+            //             Text(
+            //                 "AI Response:",
+            //                 style = MaterialTheme.typography.labelMedium,
+            //                 fontWeight = FontWeight.Bold,
+            //                 color = MaterialTheme.colorScheme.primary
+            //             )
+            //             Spacer(modifier = Modifier.height(8.dp))
+            //             
+            //             Text(
+            //                 text = aiResponse,
+            //                 style = MaterialTheme.typography.bodyMedium,
+            //                 modifier = Modifier
+            //                     .height(120.dp)
+            //                     .verticalScroll(rememberScrollState())
+            //             )
+            //             
+            //             Spacer(modifier = Modifier.height(12.dp))
+            //             
+            //             Row(
+            //                 modifier = Modifier.fillMaxWidth(),
+            //                 horizontalArrangement = Arrangement.End
+            //             ) {
+            //                 TextButton(
+            //                     onClick = { 
+            //                         viewModel.clearAIResponse()
+            //                     }
+            //                 ) {
+            //                     Text("Discard")
+            //                 }
+            //                 Spacer(modifier = Modifier.width(8.dp))
+            //                 Button(
+            //                     onClick = { 
+            //                         onTextModified(aiResponse)
+            //                         onDismiss()
+            //                     }
+            //                 ) {
+            //                     Text("Use This")
+            //                 }
+            //             }
+            //         }
+            //     }
+            // }
             
             Spacer(modifier = Modifier.height(16.dp))
         }

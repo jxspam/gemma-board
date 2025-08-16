@@ -62,45 +62,29 @@ class MainViewModel(
     private val _sortOrder = MutableStateFlow(SortOrder.DATE_DESC)
     val sortOrder: StateFlow<SortOrder> = _sortOrder.asStateFlow()
     
-    // Combine all filters and sorting with refresh trigger
-    private val _flowItems = combine(
+    val clipboardItems: StateFlow<List<ClipboardEntity>> = combine(
         clipboardRepository.getAllItems(),
         _selectedCategory,
         _showFavoritesOnly,
         _sortOrder,
-        _refreshTrigger
+        _refreshTrigger  // Add refresh trigger to force updates
     ) { items, category, favoritesOnly, order, _ ->
-        var filteredItems = items
-        
-        // Apply category filter
-        if (category != null) {
-            filteredItems = filteredItems.filter { it.category == category }
+        val filteredItems = items.filter { item ->
+            (category == null || item.category == category) &&
+            (!favoritesOnly || item.isFavorite)
         }
-        
-        // Apply favorites filter
-        if (favoritesOnly) {
-            filteredItems = filteredItems.filter { it.isFavorite }
-        }
-        
-        // Apply sorting
+
         when (order) {
             SortOrder.DATE_DESC -> filteredItems.sortedByDescending { it.timestamp }
             SortOrder.DATE_ASC -> filteredItems.sortedBy { it.timestamp }
             SortOrder.ACCESS_COUNT -> filteredItems.sortedByDescending { it.accessCount }
             SortOrder.ALPHABETICAL -> filteredItems.sortedBy { it.cleanedText }
         }
-    }.asLiveData()
-    
-    // Expose combined items with force refresh capability
-    val clipboardItems: LiveData<List<ClipboardEntity>> = MediatorLiveData<List<ClipboardEntity>>().apply {
-        addSource(_flowItems) { value = it }
-        addSource(_forceRefreshItems) { items ->
-            if (items != null) {
-                value = items
-                _forceRefreshItems.value = null // Reset after applying
-            }
-        }
-    }
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,  // Changed to Eagerly for immediate updates
+        initialValue = emptyList()
+    )
     
     fun setCategory(category: ClipboardCategory?) {
         _selectedCategory.value = category

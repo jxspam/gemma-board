@@ -258,6 +258,8 @@ class ClipboardMonitorService : Service() {
     
     private fun getSourceAppName(): String {
         try {
+            // Note: primaryClipSource is not available in current API level
+            // Skipping this check
             // Try UsageStatsManager first for better accuracy
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP_MR1) {
                 val usageStatsManager = getSystemService(Context.USAGE_STATS_SERVICE) as? android.app.usage.UsageStatsManager

@@ -4,20 +4,22 @@ import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.sqrt
+// import org.tensorflow.lite.task.text.nlclassifier.NLClassifier
 
 /**
  * Enhanced Gemma AI model wrapper with embedding generation and text analysis
  * Note: TensorFlow integration temporarily disabled for build stability
  */
 class GemmaModel private constructor(private val context: Context) {
-    
+
+    // private var nlClassifier: NLClassifier? = null
     private val embeddingDimension = 768 // Typical embedding size
-    
+
     suspend fun initialize() = withContext(Dispatchers.IO) {
         // Model initialization will be added when TensorFlow is properly configured
         // For now, using mock implementations
     }
-    
+
     /**
      * Generate embeddings for text
      */
@@ -26,17 +28,17 @@ class GemmaModel private constructor(private val context: Context) {
         // In production, this would use the actual Gemma model
         val embedding = FloatArray(embeddingDimension)
         val textHash = text.hashCode()
-        
+
         for (i in embedding.indices) {
             embedding[i] = ((textHash + i) % 1000) / 1000f
         }
-        
+
         // Normalize the embedding
         normalizeVector(embedding)
-        
+
         return@withContext embedding
     }
-    
+
     /**
      * Analyze text and extract information
      */
@@ -53,7 +55,7 @@ class GemmaModel private constructor(private val context: Context) {
         }
         """.trimIndent()
     }
-    
+
     /**
      * Generate text based on prompt
      */
