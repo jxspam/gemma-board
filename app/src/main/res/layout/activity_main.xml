@@ -9,7 +9,7 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/glass_surface"
+        android:background="@color/glass_surface_08"
         android:elevation="0dp">
         
         <com.google.android.material.appbar.MaterialToolbar
@@ -37,7 +37,7 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_gravity="bottom"
-        android:background="@color/glass_surface"
+        android:background="@color/glass_surface_08"
         app:itemIconTint="@color/accent_emerald"
         app:itemTextColor="@color/accent_emerald"/>
     

@@ -1,35 +1,132 @@
 package com.clipboardai
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
-import androidx.navigation.NavController
-import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.ui.setupWithNavController
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import android.provider.Settings
+import androidx.activity.compose.setContent
+import androidx.appcompat.app.AlertDialog
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.fragment.app.FragmentActivity
+import androidx.navigation.compose.rememberNavController
+import androidx.room.Room
+import com.clipboardai.ai.GemmaModel
+import com.clipboardai.data.ClipboardDatabase
+import com.clipboardai.navigation.AppNavigation
+import com.clipboardai.repository.ClipboardRepository
+import com.clipboardai.services.TextEnrichmentService
 
-class MainActivity : AppCompatActivity() {
-
-    private lateinit var navController: NavController
+class MainActivity : FragmentActivity() {
+    
+    // In a real app, these would be properly injected with Dagger/Hilt
+    private lateinit var database: ClipboardDatabase
+    private lateinit var clipboardRepository: ClipboardRepository
+    private lateinit var gemmaModel: GemmaModel
+    private lateinit var textEnrichmentService: TextEnrichmentService
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        
+        // Initialize dependencies
+        initializeDependencies()
+        
+        setContent {
+            GemmaBoardTheme {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    val navController = rememberNavController()
+                    
+                    AppNavigation(
+                        navController = navController,
+                        clipboardRepository = clipboardRepository,
+                        gemmaModel = gemmaModel,
+                        textEnrichmentService = textEnrichmentService
+                    )
+                }
+            }
+        }
 
-        // Set up navigation
-        val navHostFragment = supportFragmentManager
-            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
-        navController = navHostFragment.navController
-
-        // Set up bottom navigation
-        findViewById<BottomNavigationView>(R.id.bottom_navigation)
-            ?.setupWithNavController(navController)
-
-        // TODO: Check and request accessibility service permission
+        // Check and request accessibility service permission
         checkAccessibilityService()
+        
+        // Start clipboard monitor service
+        startClipboardMonitorService()
+    }
+    
+    private fun initializeDependencies() {
+        // Initialize Room database
+        database = Room.databaseBuilder(
+            applicationContext,
+            ClipboardDatabase::class.java,
+            "clipboard_database"
+        ).build()
+        
+        // Initialize repository
+        clipboardRepository = ClipboardRepository(database.clipboardDao())
+        
+        // Initialize AI models and services
+        gemmaModel = GemmaModel.getInstance(this)
+        textEnrichmentService = TextEnrichmentService(gemmaModel)
     }
 
     private fun checkAccessibilityService() {
-        // TODO: Implementation for checking if accessibility service is enabled
-        // and prompting user to enable it if not
+        // Check if accessibility service is enabled
+        val enabled = Settings.Secure.getString(
+            contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        )?.contains(packageName) == true
+
+        if (!enabled) {
+            AlertDialog.Builder(this)
+                .setTitle("Enable Accessibility Service")
+                .setMessage("To monitor clipboard, please enable Gemma Board in Accessibility settings.")
+                .setPositiveButton("Open Settings") { _, _ ->
+                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                }
+                .setNegativeButton("Later", null)
+                .setCancelable(false)
+                .show()
+        }
+    }
+    
+    private fun startClipboardMonitorService() {
+        val serviceIntent = Intent(this, com.clipboardai.services.ClipboardMonitorService::class.java)
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            startForegroundService(serviceIntent)
+        } else {
+            startService(serviceIntent)
+        }
+    }
+    
+    override fun onDestroy() {
+        super.onDestroy()
+        // Clean up resources
+        if (::database.isInitialized) {
+            database.close()
+        }
+    }
+}
+
+@Composable
+fun GemmaBoardTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = MaterialTheme.colorScheme,
+        typography = MaterialTheme.typography,
+        content = content
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun DefaultPreview() {
+    GemmaBoardTheme {
+        Text("Gemma Board")
     }
 }

@@ -19,7 +19,7 @@ interface ClipboardDao {
     fun getAllItems(): Flow<List<ClipboardEntity>>
     
     @Query("SELECT * FROM clipboard_items WHERE category = :category ORDER BY timestamp DESC")
-    fun getItemsByCategory(category: Category): Flow<List<ClipboardEntity>>
+    fun getItemsByCategory(category: ClipboardCategory): Flow<List<ClipboardEntity>>
     
     @Query("SELECT * FROM clipboard_items WHERE isFavorite = 1 ORDER BY timestamp DESC")
     fun getFavorites(): Flow<List<ClipboardEntity>>
@@ -67,9 +67,19 @@ interface ClipboardDao {
     
     @Query("UPDATE clipboard_items SET accessCount = accessCount + 1, lastAccessedAt = :now WHERE id = :id")
     suspend fun incrementAccessCount(id: Long, now: Date)
+    
+    @Query("SELECT * FROM clipboard_items WHERE id = :id")
+    fun getItemById(id: Long): Flow<ClipboardEntity?>
+    
+    @Query("""
+        SELECT * FROM clipboard_items 
+        WHERE rawText LIKE :query OR cleanedText LIKE :query
+        ORDER BY timestamp DESC
+    """)
+    suspend fun searchByText(query: String): List<ClipboardEntity>
 }
 
 data class CategoryCount(
-    val category: Category,
+    val category: ClipboardCategory,
     val count: Int
 )

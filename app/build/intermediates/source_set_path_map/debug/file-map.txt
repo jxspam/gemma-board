@@ -1,0 +1,85 @@
+com.clipboardai.app-navigation-common-2.7.6-0 C:\Users\jxkoh\.gradle\caches\transforms-3\04b58af174920a450d2c92238a35afb3\transformed\navigation-common-2.7.6\res
+com.clipboardai.app-ui-geometry-release-1 C:\Users\jxkoh\.gradle\caches\transforms-3\0534c6670d0c77aa0ecce3952c3e53e1\transformed\ui-geometry-release\res
+com.clipboardai.app-navigation-ui-ktx-2.7.6-2 C:\Users\jxkoh\.gradle\caches\transforms-3\06d76bf9ab665336cb5f000c8c4b6c25\transformed\navigation-ui-ktx-2.7.6\res
+com.clipboardai.app-material-1.11.0-3 C:\Users\jxkoh\.gradle\caches\transforms-3\0db6a6d265a67ea0959d9b28f8350d59\transformed\material-1.11.0\res
+com.clipboardai.app-material-icons-extended-release-4 C:\Users\jxkoh\.gradle\caches\transforms-3\0f68a382878ce1a8b980891f1f0a29c0\transformed\material-icons-extended-release\res
+com.clipboardai.app-savedstate-1.2.1-5 C:\Users\jxkoh\.gradle\caches\transforms-3\1401e890a7508a7bc8a5330558612e87\transformed\savedstate-1.2.1\res
+com.clipboardai.app-savedstate-ktx-1.2.1-6 C:\Users\jxkoh\.gradle\caches\transforms-3\14704feea59b2d61786776e664d49619\transformed\savedstate-ktx-1.2.1\res
+com.clipboardai.app-lifecycle-process-2.7.0-7 C:\Users\jxkoh\.gradle\caches\transforms-3\18dbbebbf15f006ce57fa75412a32094\transformed\lifecycle-process-2.7.0\res
+com.clipboardai.app-transition-1.4.1-8 C:\Users\jxkoh\.gradle\caches\transforms-3\1a94311591a853c8f5279c6ecbf770a9\transformed\transition-1.4.1\res
+com.clipboardai.app-lifecycle-runtime-2.7.0-9 C:\Users\jxkoh\.gradle\caches\transforms-3\1f9cfa779d08dd1d5dc30abe8a025959\transformed\lifecycle-runtime-2.7.0\res
+com.clipboardai.app-room-ktx-2.6.1-10 C:\Users\jxkoh\.gradle\caches\transforms-3\21960228e9ceda48745ce4db1ece50c7\transformed\room-ktx-2.6.1\res
+com.clipboardai.app-sqlite-2.4.0-11 C:\Users\jxkoh\.gradle\caches\transforms-3\282fbb6df023000df210fcb169b79d8c\transformed\sqlite-2.4.0\res
+com.clipboardai.app-activity-compose-1.8.2-12 C:\Users\jxkoh\.gradle\caches\transforms-3\2955d7af58441de0ca6334ed3e4558d2\transformed\activity-compose-1.8.2\res
+com.clipboardai.app-drawerlayout-1.1.1-13 C:\Users\jxkoh\.gradle\caches\transforms-3\2a217ce38db97acbee213fc9ec001c94\transformed\drawerlayout-1.1.1\res
+com.clipboardai.app-appcompat-resources-1.6.1-14 C:\Users\jxkoh\.gradle\caches\transforms-3\2a45cc1da4daa21dab3ac5477042e6a6\transformed\appcompat-resources-1.6.1\res
+com.clipboardai.app-startup-runtime-1.1.1-15 C:\Users\jxkoh\.gradle\caches\transforms-3\2b30441f0f9af224281b8be4d0b60ef8\transformed\startup-runtime-1.1.1\res
+com.clipboardai.app-security-crypto-1.1.0-alpha06-16 C:\Users\jxkoh\.gradle\caches\transforms-3\2c5184dce54b2c8dd0ad67d5d8693bb4\transformed\security-crypto-1.1.0-alpha06\res
+com.clipboardai.app-profileinstaller-1.3.0-17 C:\Users\jxkoh\.gradle\caches\transforms-3\32ce4102fb61546465c2ad98408c47e2\transformed\profileinstaller-1.3.0\res
+com.clipboardai.app-emoji2-1.3.0-18 C:\Users\jxkoh\.gradle\caches\transforms-3\3405521d8352082271d5cdc017ce0b35\transformed\emoji2-1.3.0\res
+com.clipboardai.app-foundation-layout-release-19 C:\Users\jxkoh\.gradle\caches\transforms-3\3800df5b185f7cf4f3a9146aa5e3d80d\transformed\foundation-layout-release\res
+com.clipboardai.app-ui-tooling-data-release-20 C:\Users\jxkoh\.gradle\caches\transforms-3\40b052a870f5e653cbb14c3cd0be6011\transformed\ui-tooling-data-release\res
+com.clipboardai.app-recyclerview-1.3.2-21 C:\Users\jxkoh\.gradle\caches\transforms-3\4277cb4624c4a24c7bd7dad9555e2693\transformed\recyclerview-1.3.2\res
+com.clipboardai.app-ui-unit-release-22 C:\Users\jxkoh\.gradle\caches\transforms-3\4d38f2496b3bafe327c4a2b1e038e5fb\transformed\ui-unit-release\res
+com.clipboardai.app-work-runtime-2.9.0-23 C:\Users\jxkoh\.gradle\caches\transforms-3\4f38d49954f6160ae571da23cb3e7587\transformed\work-runtime-2.9.0\res
+com.clipboardai.app-window-1.0.0-24 C:\Users\jxkoh\.gradle\caches\transforms-3\52010be64e74aac1c58b1803e9c1da3b\transformed\window-1.0.0\res
+com.clipboardai.app-material-ripple-release-25 C:\Users\jxkoh\.gradle\caches\transforms-3\57396b8813a2545e47a83c4d9cfe05d6\transformed\material-ripple-release\res
+com.clipboardai.app-runtime-livedata-1.6.2-26 C:\Users\jxkoh\.gradle\caches\transforms-3\578f3ecb28841c1afb346e9fd334b557\transformed\runtime-livedata-1.6.2\res
+com.clipboardai.app-animation-release-27 C:\Users\jxkoh\.gradle\caches\transforms-3\5b5c25bd396af5980e707931f7660465\transformed\animation-release\res
+com.clipboardai.app-lifecycle-runtime-ktx-2.7.0-28 C:\Users\jxkoh\.gradle\caches\transforms-3\5c4a688937dc4f4e5c9e23628e0432f5\transformed\lifecycle-runtime-ktx-2.7.0\res
+com.clipboardai.app-appcompat-1.6.1-29 C:\Users\jxkoh\.gradle\caches\transforms-3\5e5e32cba8f0618f318863c06b3eb423\transformed\appcompat-1.6.1\res
+com.clipboardai.app-activity-ktx-1.8.2-30 C:\Users\jxkoh\.gradle\caches\transforms-3\61c74557a65bf5227e68bddc35655f6d\transformed\activity-ktx-1.8.2\res
+com.clipboardai.app-navigation-runtime-2.7.6-31 C:\Users\jxkoh\.gradle\caches\transforms-3\61fbe0e7a642f40ef7bb10b6986e3149\transformed\navigation-runtime-2.7.6\res
+com.clipboardai.app-navigation-common-ktx-2.7.6-32 C:\Users\jxkoh\.gradle\caches\transforms-3\621141d966d7e558243aaf2d2bd23ff1\transformed\navigation-common-ktx-2.7.6\res
+com.clipboardai.app-lifecycle-viewmodel-2.7.0-33 C:\Users\jxkoh\.gradle\caches\transforms-3\65826dd8b066699194aa1e33a1a2a13a\transformed\lifecycle-viewmodel-2.7.0\res
+com.clipboardai.app-foundation-release-34 C:\Users\jxkoh\.gradle\caches\transforms-3\6ab14d7ac1be491534cbf0d4d50d9adf\transformed\foundation-release\res
+com.clipboardai.app-material-release-35 C:\Users\jxkoh\.gradle\caches\transforms-3\6d14b1858a2575ab8e1847847317c1f8\transformed\material-release\res
+com.clipboardai.app-material3-release-36 C:\Users\jxkoh\.gradle\caches\transforms-3\703951a569151063b33c1a4e45909684\transformed\material3-release\res
+com.clipboardai.app-core-1.12.0-37 C:\Users\jxkoh\.gradle\caches\transforms-3\70cf6428ffaac353aa8b6d6415eee8d9\transformed\core-1.12.0\res
+com.clipboardai.app-annotation-experimental-1.4.0-38 C:\Users\jxkoh\.gradle\caches\transforms-3\72a8f3bf61dc1fe80e0b311a04fcaa2f\transformed\annotation-experimental-1.4.0\res
+com.clipboardai.app-activity-1.8.2-39 C:\Users\jxkoh\.gradle\caches\transforms-3\7796e450354329f34583f4224e140c36\transformed\activity-1.8.2\res
+com.clipboardai.app-animation-core-release-40 C:\Users\jxkoh\.gradle\caches\transforms-3\7d3af7d02c4fe725125f038aedf95f66\transformed\animation-core-release\res
+com.clipboardai.app-lifecycle-viewmodel-savedstate-2.7.0-41 C:\Users\jxkoh\.gradle\caches\transforms-3\83f7b9e1720a13cf6a9998ac4c7a8679\transformed\lifecycle-viewmodel-savedstate-2.7.0\res
+com.clipboardai.app-navigation-fragment-2.7.6-42 C:\Users\jxkoh\.gradle\caches\transforms-3\89101a226e32bfc462875fe7a4b121b2\transformed\navigation-fragment-2.7.6\res
+com.clipboardai.app-slidingpanelayout-1.2.0-43 C:\Users\jxkoh\.gradle\caches\transforms-3\891526b2079662c22ace3eea7d2b8d1b\transformed\slidingpanelayout-1.2.0\res
+com.clipboardai.app-navigation-fragment-ktx-2.7.6-44 C:\Users\jxkoh\.gradle\caches\transforms-3\8ea15cf83230518de7d14f2123bd7cdf\transformed\navigation-fragment-ktx-2.7.6\res
+com.clipboardai.app-lifecycle-service-2.7.0-45 C:\Users\jxkoh\.gradle\caches\transforms-3\9550fad423e52be697a130f49381da95\transformed\lifecycle-service-2.7.0\res
+com.clipboardai.app-ui-text-release-46 C:\Users\jxkoh\.gradle\caches\transforms-3\977ebf6b7f810c5f771e36ffaf2f8fc8\transformed\ui-text-release\res
+com.clipboardai.app-constraintlayout-2.1.4-47 C:\Users\jxkoh\.gradle\caches\transforms-3\9ded21b13039b700a5470a20631c36b4\transformed\constraintlayout-2.1.4\res
+com.clipboardai.app-fragment-ktx-1.6.2-48 C:\Users\jxkoh\.gradle\caches\transforms-3\a2fdcd48a09eaafc63a97a703445e99b\transformed\fragment-ktx-1.6.2\res
+com.clipboardai.app-ui-graphics-release-49 C:\Users\jxkoh\.gradle\caches\transforms-3\a5eb473426f9d64eb7414323e2e85f45\transformed\ui-graphics-release\res
+com.clipboardai.app-ui-release-50 C:\Users\jxkoh\.gradle\caches\transforms-3\a6405a0eb3176270b702e8d057fa1a7f\transformed\ui-release\res
+com.clipboardai.app-lifecycle-livedata-ktx-2.7.0-51 C:\Users\jxkoh\.gradle\caches\transforms-3\ab99e4ccf1cefafdbab5c4610409503f\transformed\lifecycle-livedata-ktx-2.7.0\res
+com.clipboardai.app-lifecycle-viewmodel-ktx-2.7.0-52 C:\Users\jxkoh\.gradle\caches\transforms-3\b87f8ae7ac4c7815a0389eb0e1200e14\transformed\lifecycle-viewmodel-ktx-2.7.0\res
+com.clipboardai.app-ui-util-release-53 C:\Users\jxkoh\.gradle\caches\transforms-3\bfc7e4df6fb1599ef50cc1792eddcb7e\transformed\ui-util-release\res
+com.clipboardai.app-lifecycle-livedata-2.7.0-54 C:\Users\jxkoh\.gradle\caches\transforms-3\c1ae02786e91fe69796401017cdee19e\transformed\lifecycle-livedata-2.7.0\res
+com.clipboardai.app-emoji2-views-helper-1.3.0-55 C:\Users\jxkoh\.gradle\caches\transforms-3\c1dd970e7bb6c83792d830792b1eca4e\transformed\emoji2-views-helper-1.3.0\res
+com.clipboardai.app-ui-tooling-release-56 C:\Users\jxkoh\.gradle\caches\transforms-3\c35b805a343a27dc88b1c0f014a2dd8d\transformed\ui-tooling-release\res
+com.clipboardai.app-material-icons-core-release-57 C:\Users\jxkoh\.gradle\caches\transforms-3\cbc857b58fb47a44e397d3d61ae51ad5\transformed\material-icons-core-release\res
+com.clipboardai.app-customview-poolingcontainer-1.0.0-58 C:\Users\jxkoh\.gradle\caches\transforms-3\ccc99d96e9f1fc9b3aa2dc1929cb423f\transformed\customview-poolingcontainer-1.0.0\res
+com.clipboardai.app-ui-tooling-preview-release-59 C:\Users\jxkoh\.gradle\caches\transforms-3\cd57cdc3593f33f1c8e6ef104fbc0f51\transformed\ui-tooling-preview-release\res
+com.clipboardai.app-runtime-saveable-release-60 C:\Users\jxkoh\.gradle\caches\transforms-3\ce76980f4a35b67d58ddbdb70172853e\transformed\runtime-saveable-release\res
+com.clipboardai.app-core-runtime-2.2.0-61 C:\Users\jxkoh\.gradle\caches\transforms-3\d028c8e9459f5f8d6ca697b7cccbcea8\transformed\core-runtime-2.2.0\res
+com.clipboardai.app-lifecycle-viewmodel-compose-2.7.0-62 C:\Users\jxkoh\.gradle\caches\transforms-3\d2588baac15a4e4cd1d77dd2ca2f5f8b\transformed\lifecycle-viewmodel-compose-2.7.0\res
+com.clipboardai.app-biometric-1.1.0-63 C:\Users\jxkoh\.gradle\caches\transforms-3\d5cd0b87fc92ba05ed89bb37f63c6df5\transformed\biometric-1.1.0\res
+com.clipboardai.app-navigation-ui-2.7.6-64 C:\Users\jxkoh\.gradle\caches\transforms-3\d8e3b4df503825abdbe928cb5fafef4c\transformed\navigation-ui-2.7.6\res
+com.clipboardai.app-room-runtime-2.6.1-65 C:\Users\jxkoh\.gradle\caches\transforms-3\dc3d3a4c00236d09d7dd8b830cb98957\transformed\room-runtime-2.6.1\res
+com.clipboardai.app-viewpager2-1.1.0-beta02-66 C:\Users\jxkoh\.gradle\caches\transforms-3\e215c81f9d4a464693a3d20dd99a9f84\transformed\viewpager2-1.1.0-beta02\res
+com.clipboardai.app-navigation-compose-2.7.6-67 C:\Users\jxkoh\.gradle\caches\transforms-3\e5996c3a6cec7a6dc32c832f21fbd6c0\transformed\navigation-compose-2.7.6\res
+com.clipboardai.app-core-ktx-1.12.0-68 C:\Users\jxkoh\.gradle\caches\transforms-3\e8181df67c072c77a3eb19a2d55bdb2b\transformed\core-ktx-1.12.0\res
+com.clipboardai.app-coordinatorlayout-1.1.0-69 C:\Users\jxkoh\.gradle\caches\transforms-3\eb78d49ac0ba2519ae4c0ccb17768392\transformed\coordinatorlayout-1.1.0\res
+com.clipboardai.app-fragment-1.6.2-70 C:\Users\jxkoh\.gradle\caches\transforms-3\ef79cfd2f5b890f791017cc53a1b17ab\transformed\fragment-1.6.2\res
+com.clipboardai.app-lifecycle-livedata-core-ktx-2.7.0-71 C:\Users\jxkoh\.gradle\caches\transforms-3\f1f10eaa597775f0a3160fcf1384e073\transformed\lifecycle-livedata-core-ktx-2.7.0\res
+com.clipboardai.app-navigation-runtime-ktx-2.7.6-72 C:\Users\jxkoh\.gradle\caches\transforms-3\f505defccc90f7571b9d09cb6e254660\transformed\navigation-runtime-ktx-2.7.6\res
+com.clipboardai.app-work-runtime-ktx-2.9.0-73 C:\Users\jxkoh\.gradle\caches\transforms-3\f552aad25e85dddda96fa401362839ba\transformed\work-runtime-ktx-2.9.0\res
+com.clipboardai.app-lifecycle-livedata-core-2.7.0-74 C:\Users\jxkoh\.gradle\caches\transforms-3\fca20efe6569946c5bfcd35e223e9c3d\transformed\lifecycle-livedata-core-2.7.0\res
+com.clipboardai.app-cardview-1.0.0-75 C:\Users\jxkoh\.gradle\caches\transforms-3\fd1ecb126b341bf4e285d4eafd012329\transformed\cardview-1.0.0\res
+com.clipboardai.app-sqlite-framework-2.4.0-76 C:\Users\jxkoh\.gradle\caches\transforms-3\ff2c090beae03127dbb4a890cd50ac49\transformed\sqlite-framework-2.4.0\res
+com.clipboardai.app-runtime-release-77 C:\Users\jxkoh\.gradle\caches\transforms-3\ff414a601d213c52d606cb558ee4e1c0\transformed\runtime-release\res
+com.clipboardai.app-pngs-78 C:\Users\jxkoh\Downloads\business\Hackathons\2025-08 UQCS Hackathon\gemma-board\app\build\generated\res\pngs\debug
+com.clipboardai.app-resValues-79 C:\Users\jxkoh\Downloads\business\Hackathons\2025-08 UQCS Hackathon\gemma-board\app\build\generated\res\resValues\debug
+com.clipboardai.app-packageDebugResources-80 C:\Users\jxkoh\Downloads\business\Hackathons\2025-08 UQCS Hackathon\gemma-board\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.clipboardai.app-packageDebugResources-81 C:\Users\jxkoh\Downloads\business\Hackathons\2025-08 UQCS Hackathon\gemma-board\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.clipboardai.app-merged_res-82 C:\Users\jxkoh\Downloads\business\Hackathons\2025-08 UQCS Hackathon\gemma-board\app\build\intermediates\merged_res\debug
+com.clipboardai.app-debug-83 C:\Users\jxkoh\Downloads\business\Hackathons\2025-08 UQCS Hackathon\gemma-board\app\src\debug\res
+com.clipboardai.app-main-84 C:\Users\jxkoh\Downloads\business\Hackathons\2025-08 UQCS Hackathon\gemma-board\app\src\main\res

@@ -1,21 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Glass Base Colors -->
-    <color name="glass_surface">#F5F5F5E6</color> <!-- 90% opacity white -->
-    <color name="glass_surface_dark">#1A1A1ADD</color> <!-- 87% opacity dark -->
-    <color name="glass_tint">#10B98115</color> <!-- Gemma green tint 8% -->
-    <color name="glass_border">#FFFFFF33</color> <!-- White 20% opacity -->
-    <color name="glass_border_dark">#00000033</color> <!-- Black 20% opacity -->
+    <!-- Premium Glass Morphism Palette -->
     
-    <!-- Gradient Overlays -->
-    <color name="gradient_start">#10B98108</color> <!-- 5% green -->
-    <color name="gradient_end">#7C3AED08</color> <!-- 5% purple -->
+    <!-- Glass Surfaces (Various Opacity Levels) -->
+    <color name="glass_surface_06">#0FFFFFFF</color> <!-- 6% opacity white -->
+    <color name="glass_surface_08">#14FFFFFF</color> <!-- 8% opacity white -->
+    <color name="glass_surface_10">#1AFFFFFF</color> <!-- 10% opacity white -->
+    <color name="glass_surface_15">#26FFFFFF</color> <!-- 15% opacity white -->
+    <color name="glass_surface_dark">#0D000000</color> <!-- 5% opacity black -->
     
-    <!-- Frosted Backgrounds -->
-    <color name="frost_white">#FFFFFFCC</color> <!-- 80% white -->
-    <color name="frost_black">#000000AA</color> <!-- 67% black -->
+    <!-- Glass Borders -->
+    <color name="glass_border_light">#26FFFFFF</color> <!-- White 15% opacity -->
+    <color name="glass_border_subtle">#1AFFFFFF</color> <!-- White 10% opacity -->
+    <color name="glass_border_dark">#1A000000</color> <!-- Black 10% opacity -->
     
-    <!-- Vibrant Accents (for CTAs) -->
+    <!-- Primary Brand Colors -->
+    <color name="primary_emerald">#10B981</color>
+    <color name="primary_purple">#7C3AED</color>
+    <color name="primary_blue">#3B82F6</color>
+    
+    <!-- Gradient Colors -->
+    <color name="gradient_emerald_start">#10B981</color>
+    <color name="gradient_emerald_end">#065F46</color>
+    <color name="gradient_purple_start">#7C3AED</color>
+    <color name="gradient_purple_end">#5B21B6</color>
+    <color name="gradient_blue_start">#3B82F6</color>
+    <color name="gradient_blue_end">#1E40AF</color>
+    
+    <!-- Category Colors -->
+    <color name="category_contact">#10B981</color>
+    <color name="category_address">#3B82F6</color>
+    <color name="category_link">#7C3AED</color>
+    <color name="category_code">#F59E0B</color>
+    <color name="category_message">#06B6D4</color>
+    <color name="category_financial">#EF4444</color>
+    <color name="category_schedule">#8B5CF6</color>
+    <color name="category_identity">#EC4899</color>
+    <color name="category_product">#F97316</color>
+    <color name="category_general">#6B7280</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#F9FAFB</color> <!-- White 98% -->
+    <color name="text_secondary">#D1D5DB</color> <!-- White 82% -->
+    <color name="text_tertiary">#9CA3AF</color> <!-- White 61% -->
+    <color name="text_on_glass">#1F2937</color> <!-- Dark for readability -->
+    
+    <!-- Shadow Colors -->
+    <color name="shadow_light">#0D000000</color> <!-- 5% black -->
+    <color name="shadow_medium">#1A000000</color> <!-- 10% black -->
+    <color name="shadow_dark">#33000000</color> <!-- 20% black -->
+    
+    <!-- Accent Colors -->
     <color name="accent_emerald">#10B981</color>
     <color name="accent_purple">#7C3AED</color>
     <color name="accent_amber">#F59E0B</color>

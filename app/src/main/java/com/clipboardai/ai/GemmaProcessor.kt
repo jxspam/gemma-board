@@ -1,7 +1,7 @@
 package com.clipboardai.ai
 
 import android.content.Context
-import com.clipboardai.data.Category
+import com.clipboardai.data.ClipboardCategory
 import com.clipboardai.data.ExtractedInfo
 import com.clipboardai.utils.PatternMatcher
 import kotlinx.coroutines.Dispatchers
@@ -41,11 +41,11 @@ class GemmaProcessor(private val context: Context) {
         // TODO: Implement actual AI categorization with Gemma model
         // For now, use simple heuristics
         val category = when {
-            text.contains("@") || text.matches(Regex(".*\\d{3}[-.]?\\d{3}[-.]?\\d{4}.*")) -> Category.CONTACT
-            text.contains("http") || text.contains("www.") -> Category.LINK
-            text.matches(Regex(".*\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}.*")) -> Category.SCHEDULE
-            text.contains("$") || text.matches(Regex(".*\\d+\\.\\d{2}.*")) -> Category.FINANCIAL
-            else -> Category.GENERAL
+            text.contains("@") || text.matches(Regex(".*\\d{3}[-.]?\\d{3}[-.]?\\d{4}.*")) -> ClipboardCategory.CONTACT
+            text.contains("http") || text.contains("www.") -> ClipboardCategory.LINK
+            text.matches(Regex(".*\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}.*")) -> ClipboardCategory.SCHEDULE
+            text.contains("$") || text.matches(Regex(".*\\d+\\.\\d{2}.*")) -> ClipboardCategory.FINANCIAL
+            else -> ClipboardCategory.GENERAL
         }
         
         return CategoryResult(
@@ -118,6 +118,6 @@ data class ProcessedClipboardData(
 )
 
 data class CategoryResult(
-    val category: Category,
+    val category: ClipboardCategory,
     val confidence: Float
 )

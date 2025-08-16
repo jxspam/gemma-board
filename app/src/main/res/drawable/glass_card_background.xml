@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer Shadow for depth -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp"/>
+            <padding android:bottom="4dp"/>
+            <gradient
+                android:angle="270"
+                android:startColor="#00000000"
+                android:centerColor="@color/shadow_light"
+                android:endColor="@color/shadow_medium"/>
+        </shape>
+    </item>
+    
+    <!-- Glass Surface with subtle opacity -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp"/>
+            <solid android:color="@color/glass_surface_08"/>
+            <stroke 
+                android:width="1dp"
+                android:color="@color/glass_border_light"/>
+        </shape>
+    </item>
+    
+    <!-- Top highlight for glass effect -->
+    <item android:top="1dp" android:left="1dp" android:right="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="19dp"/>
+            <gradient
+                android:angle="270"
+                android:startColor="#1AFFFFFF"
+                android:centerColor="#00FFFFFF"
+                android:endColor="#00FFFFFF"
+                android:centerY="0.3"/>
+        </shape>
+    </item>
+</layer-list>
