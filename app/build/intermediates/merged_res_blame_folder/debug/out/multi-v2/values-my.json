@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.clipboardai.app-mergeDebugResources-80:/values-my/values-my.xml",
+            "outputFile": "com.clipboardai.app-mergeDebugResources-81:/values-my/values-my.xml",
             "map": [
                 {
                     "source": "C:\\Users\\jxkoh\\.gradle\\caches\\transforms-3\\d8e3b4df503825abdbe928cb5fafef4c\\transformed\\navigation-ui-2.7.6\\res\\values-my\\values-my.xml",

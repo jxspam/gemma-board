@@ -1,5 +1,6 @@
 package com.clipboardai
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
@@ -56,7 +57,7 @@ class MainActivity : FragmentActivity() {
         // Check and request accessibility service permission
         checkAccessibilityService()
         
-        // Start clipboard monitor service
+        // Always ensure clipboard monitor service is running
         startClipboardMonitorService()
     }
     
@@ -93,6 +94,42 @@ class MainActivity : FragmentActivity() {
                 .setNegativeButton("Later", null)
                 .setCancelable(false)
                 .show()
+        }
+        
+        // Also check for Usage Stats permission for better app detection
+        checkUsageStatsPermission()
+    }
+    
+    private fun checkUsageStatsPermission() {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+            val appOps = getSystemService(Context.APP_OPS_SERVICE) as android.app.AppOpsManager
+            val mode = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                appOps.unsafeCheckOpNoThrow(
+                    android.app.AppOpsManager.OPSTR_GET_USAGE_STATS,
+                    android.os.Process.myUid(),
+                    packageName
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                appOps.checkOpNoThrow(
+                    android.app.AppOpsManager.OPSTR_GET_USAGE_STATS,
+                    android.os.Process.myUid(),
+                    packageName
+                )
+            }
+            
+            val granted = mode == android.app.AppOpsManager.MODE_ALLOWED
+            
+            if (!granted) {
+                AlertDialog.Builder(this)
+                    .setTitle("Enable Usage Access")
+                    .setMessage("To accurately detect source apps (Samsung Notes, Outlook, LinkedIn, etc.), please grant Usage Access permission.")
+                    .setPositiveButton("Grant Permission") { _, _ ->
+                        startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+                    }
+                    .setNegativeButton("Skip", null)
+                    .show()
+            }
         }
     }
     

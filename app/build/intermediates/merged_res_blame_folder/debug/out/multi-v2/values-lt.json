@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.clipboardai.app-mergeDebugResources-80:/values-lt/values-lt.xml",
+            "outputFile": "com.clipboardai.app-mergeDebugResources-81:/values-lt/values-lt.xml",
             "map": [
                 {
                     "source": "C:\\Users\\jxkoh\\.gradle\\caches\\transforms-3\\d5cd0b87fc92ba05ed89bb37f63c6df5\\transformed\\biometric-1.1.0\\res\\values-lt\\values-lt.xml",

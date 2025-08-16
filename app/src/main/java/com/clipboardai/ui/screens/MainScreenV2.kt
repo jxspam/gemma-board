@@ -21,9 +21,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clipboardai.data.ClipboardCategory
 import com.clipboardai.data.ClipboardEntity
+import com.clipboardai.ui.components.SwipeableClipboardCard
 import com.clipboardai.ui.viewmodels.MainViewModel
+import com.clipboardai.ui.viewmodels.SortOrder
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.*
@@ -100,14 +103,30 @@ fun MainScreenV2(
                 .padding(paddingValues)
         ) {
             when (selectedTab) {
-                0 -> ClipboardHistoryTab(
-                    clipboardItems = clipboardItems,
-                    isLoading = isLoading,
-                    onItemClick = onNavigateToDetail,
-                    onRefresh = { mainViewModel.refreshItems() },
-                    onDeleteItem = { mainViewModel.deleteItem(it) },
-                    onFavoriteItem = { mainViewModel.toggleFavorite(it) }
-                )
+                0 -> {
+                    val selectedCategory by mainViewModel.selectedCategory.collectAsStateWithLifecycle()
+                    val showFavoritesOnly by mainViewModel.showFavoritesOnly.collectAsStateWithLifecycle()
+                    val sortOrder by mainViewModel.sortOrder.collectAsStateWithLifecycle()
+                    
+                    ClipboardHistoryTab(
+                        clipboardItems = clipboardItems,
+                        isLoading = isLoading,
+                        onItemClick = { itemId ->
+                            // Increment access count when viewing details
+                            mainViewModel.incrementAccessCount(itemId)
+                            onNavigateToDetail(itemId)
+                        },
+                        onRefresh = { mainViewModel.refreshItems() },
+                        onDeleteItem = { mainViewModel.deleteItem(it) },
+                        onFavoriteItem = { mainViewModel.toggleFavorite(it) },
+                        selectedCategory = selectedCategory,
+                        showFavoritesOnly = showFavoritesOnly,
+                        sortOrder = sortOrder,
+                        onCategorySelected = { mainViewModel.setCategory(it) },
+                        onToggleFavorites = { mainViewModel.toggleFavoritesOnly() },
+                        onSortOrderChanged = { mainViewModel.setSortOrder(it) }
+                    )
+                }
                 1 -> {
                     // AI Search tab - handled by navigation
                 }
@@ -119,6 +138,7 @@ fun MainScreenV2(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ClipboardHistoryTab(
     clipboardItems: List<ClipboardEntity>,
@@ -126,37 +146,161 @@ fun ClipboardHistoryTab(
     onItemClick: (Long) -> Unit,
     onRefresh: () -> Unit,
     onDeleteItem: (Long) -> Unit,
-    onFavoriteItem: (Long) -> Unit
+    onFavoriteItem: (Long) -> Unit,
+    selectedCategory: ClipboardCategory? = null,
+    showFavoritesOnly: Boolean = false,
+    sortOrder: SortOrder = SortOrder.DATE_DESC,
+    onCategorySelected: (ClipboardCategory?) -> Unit = {},
+    onToggleFavorites: () -> Unit = {},
+    onSortOrderChanged: (SortOrder) -> Unit = {}
 ) {
+    var showSortMenu by remember { mutableStateOf(false) }
+    var showFilterSheet by remember { mutableStateOf(false) }
+    
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
-        // Header
+        // Header (non-clickable)
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.primaryContainer
+            color = MaterialTheme.colorScheme.primaryContainer,
+            tonalElevation = 0.dp
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text(
-                        "Clipboard History",
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        "${clipboardItems.size} items",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
-                    )
+            Column {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(
+                            "Clipboard History",
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            "${clipboardItems.size} items",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
+                        )
+                    }
+                    Row {
+                        IconButton(onClick = { showFilterSheet = true }) {
+                            Icon(
+                                Icons.Default.FilterList, 
+                                contentDescription = "Filter",
+                                tint = if (selectedCategory != null || showFavoritesOnly) 
+                                    MaterialTheme.colorScheme.primary 
+                                else MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+                        Box {
+                            IconButton(onClick = { showSortMenu = true }) {
+                                Icon(Icons.Default.Sort, contentDescription = "Sort")
+                            }
+                            DropdownMenu(
+                                expanded = showSortMenu,
+                                onDismissRequest = { showSortMenu = false }
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text("Newest First") },
+                                    onClick = {
+                                        onSortOrderChanged(SortOrder.DATE_DESC)
+                                        showSortMenu = false
+                                    },
+                                    leadingIcon = {
+                                        if (sortOrder == SortOrder.DATE_DESC) {
+                                            Icon(Icons.Default.Check, contentDescription = null)
+                                        }
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Oldest First") },
+                                    onClick = {
+                                        onSortOrderChanged(SortOrder.DATE_ASC)
+                                        showSortMenu = false
+                                    },
+                                    leadingIcon = {
+                                        if (sortOrder == SortOrder.DATE_ASC) {
+                                            Icon(Icons.Default.Check, contentDescription = null)
+                                        }
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Most Accessed") },
+                                    onClick = {
+                                        onSortOrderChanged(SortOrder.ACCESS_COUNT)
+                                        showSortMenu = false
+                                    },
+                                    leadingIcon = {
+                                        if (sortOrder == SortOrder.ACCESS_COUNT) {
+                                            Icon(Icons.Default.Check, contentDescription = null)
+                                        }
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Alphabetical") },
+                                    onClick = {
+                                        onSortOrderChanged(SortOrder.ALPHABETICAL)
+                                        showSortMenu = false
+                                    },
+                                    leadingIcon = {
+                                        if (sortOrder == SortOrder.ALPHABETICAL) {
+                                            Icon(Icons.Default.Check, contentDescription = null)
+                                        }
+                                    }
+                                )
+                            }
+                        }
+                    }
                 }
-                IconButton(onClick = onRefresh) {
-                    Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                
+                // Active filters display
+                if (selectedCategory != null || showFavoritesOnly) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        if (showFavoritesOnly) {
+                            FilterChip(
+                                selected = true,
+                                onClick = onToggleFavorites,
+                                label = { Text("Favorites") },
+                                leadingIcon = {
+                                    Icon(
+                                        Icons.Default.Star,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            )
+                        }
+                        selectedCategory?.let { category ->
+                            FilterChip(
+                                selected = true,
+                                onClick = { onCategorySelected(null) },
+                                label = { Text(category.name) },
+                                leadingIcon = {
+                                    Icon(
+                                        getCategoryIcon(category.name),
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                },
+                                trailingIcon = {
+                                    Icon(
+                                        Icons.Default.Close,
+                                        contentDescription = "Clear",
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -178,7 +322,7 @@ fun ClipboardHistoryTab(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(clipboardItems, key = { it.id }) { item ->
-                    ClipboardItemCard(
+                    SwipeableClipboardCard(
                         item = item,
                         onClick = { onItemClick(item.id) },
                         onDelete = { onDeleteItem(item.id) },
@@ -186,6 +330,117 @@ fun ClipboardHistoryTab(
                     )
                 }
             }
+        }
+        
+        // Filter bottom sheet
+        if (showFilterSheet) {
+            ModalBottomSheet(
+                onDismissRequest = { showFilterSheet = false }
+            ) {
+                FilterBottomSheetContent(
+                    selectedCategory = selectedCategory,
+                    showFavoritesOnly = showFavoritesOnly,
+                    onCategorySelected = onCategorySelected,
+                    onToggleFavorites = onToggleFavorites,
+                    onDismiss = { showFilterSheet = false }
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FilterBottomSheetContent(
+    selectedCategory: ClipboardCategory?,
+    showFavoritesOnly: Boolean,
+    onCategorySelected: (ClipboardCategory?) -> Unit,
+    onToggleFavorites: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+            .padding(bottom = 32.dp)
+    ) {
+        Text(
+            "Filters",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(bottom = 16.dp)
+        )
+        
+        // Favorites toggle
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    Icons.Default.Star,
+                    contentDescription = null,
+                    tint = Color(0xFFFFB800),
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    "Favorites only",
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
+            Switch(
+                checked = showFavoritesOnly,
+                onCheckedChange = { onToggleFavorites() }
+            )
+        }
+        
+        Divider(modifier = Modifier.padding(vertical = 16.dp))
+        
+        Text(
+            "Categories",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(bottom = 12.dp)
+        )
+        
+        // Category filters
+        val categories = listOf(
+            null to "All Categories",
+            ClipboardCategory.LINK to "Links",
+            ClipboardCategory.CONTACT to "Contacts",
+            ClipboardCategory.FINANCIAL to "Financial",
+            ClipboardCategory.CODE to "Code",
+            ClipboardCategory.SCHEDULE to "Schedule",
+            ClipboardCategory.GENERAL to "General"
+        )
+        
+        categories.forEach { (category, label) ->
+            FilterChip(
+                selected = selectedCategory == category,
+                onClick = { 
+                    onCategorySelected(category)
+                    onDismiss()
+                },
+                label = { Text(label) },
+                leadingIcon = if (category != null) {
+                    {
+                        Icon(
+                            getCategoryIcon(category.name),
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                } else null,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp)
+            )
         }
     }
 }

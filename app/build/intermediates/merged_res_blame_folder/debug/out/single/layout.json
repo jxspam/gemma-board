@@ -1,14 +1,14 @@
 [
     {
-        "merged": "com.clipboardai.app-mergeDebugResources-81:/layout/item_clipboard_glass.xml",
-        "source": "com.clipboardai.app-main-84:/layout/item_clipboard_glass.xml"
+        "merged": "com.clipboardai.app-mergeDebugResources-82:/layout/item_clipboard_glass.xml",
+        "source": "com.clipboardai.app-main-85:/layout/item_clipboard_glass.xml"
     },
     {
-        "merged": "com.clipboardai.app-mergeDebugResources-81:/layout/fragment_home.xml",
-        "source": "com.clipboardai.app-main-84:/layout/fragment_home.xml"
+        "merged": "com.clipboardai.app-mergeDebugResources-82:/layout/fragment_home.xml",
+        "source": "com.clipboardai.app-main-85:/layout/fragment_home.xml"
     },
     {
-        "merged": "com.clipboardai.app-mergeDebugResources-81:/layout/activity_main.xml",
-        "source": "com.clipboardai.app-main-84:/layout/activity_main.xml"
+        "merged": "com.clipboardai.app-mergeDebugResources-82:/layout/activity_main.xml",
+        "source": "com.clipboardai.app-main-85:/layout/activity_main.xml"
     }
 ]

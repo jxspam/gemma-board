@@ -1,50 +1,50 @@
 [
     {
-        "merged": "com.clipboardai.app-merged_res-82:/xml_accessibility_service_config.xml.flat",
-        "source": "com.clipboardai.app-main-84:/xml/accessibility_service_config.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/drawable_category_gradient.xml.flat",
+        "source": "com.clipboardai.app-main-85:/drawable/category_gradient.xml"
     },
     {
-        "merged": "com.clipboardai.app-merged_res-82:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.clipboardai.app-main-84:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/drawable_category_gradient_emerald.xml.flat",
+        "source": "com.clipboardai.app-main-85:/drawable/category_gradient_emerald.xml"
     },
     {
-        "merged": "com.clipboardai.app-merged_res-82:/drawable_category_gradient_emerald.xml.flat",
-        "source": "com.clipboardai.app-main-84:/drawable/category_gradient_emerald.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/layout_fragment_home.xml.flat",
+        "source": "com.clipboardai.app-main-85:/layout/fragment_home.xml"
     },
     {
-        "merged": "com.clipboardai.app-merged_res-82:/drawable_category_gradient.xml.flat",
-        "source": "com.clipboardai.app-main-84:/drawable/category_gradient.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/drawable_gradient_background.xml.flat",
+        "source": "com.clipboardai.app-main-85:/drawable/gradient_background.xml"
     },
     {
-        "merged": "com.clipboardai.app-merged_res-82:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.clipboardai.app-main-84:/drawable/ic_launcher_foreground.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.clipboardai.app-main-85:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "com.clipboardai.app-merged_res-82:/drawable_gradient_background.xml.flat",
-        "source": "com.clipboardai.app-main-84:/drawable/gradient_background.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/drawable_glass_circle_background.xml.flat",
+        "source": "com.clipboardai.app-main-85:/drawable/glass_circle_background.xml"
     },
     {
-        "merged": "com.clipboardai.app-merged_res-82:/drawable_glass_circle_background.xml.flat",
-        "source": "com.clipboardai.app-main-84:/drawable/glass_circle_background.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/navigation_nav_graph.xml.flat",
+        "source": "com.clipboardai.app-main-85:/navigation/nav_graph.xml"
     },
     {
-        "merged": "com.clipboardai.app-merged_res-82:/layout_fragment_home.xml.flat",
-        "source": "com.clipboardai.app-main-84:/layout/fragment_home.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/drawable_glass_card_background.xml.flat",
+        "source": "com.clipboardai.app-main-85:/drawable/glass_card_background.xml"
     },
     {
-        "merged": "com.clipboardai.app-merged_res-82:/drawable_glass_card_background.xml.flat",
-        "source": "com.clipboardai.app-main-84:/drawable/glass_card_background.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/layout_item_clipboard_glass.xml.flat",
+        "source": "com.clipboardai.app-main-85:/layout/item_clipboard_glass.xml"
     },
     {
-        "merged": "com.clipboardai.app-merged_res-82:/layout_activity_main.xml.flat",
-        "source": "com.clipboardai.app-main-84:/layout/activity_main.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.clipboardai.app-main-85:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.clipboardai.app-merged_res-82:/navigation_nav_graph.xml.flat",
-        "source": "com.clipboardai.app-main-84:/navigation/nav_graph.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/layout_activity_main.xml.flat",
+        "source": "com.clipboardai.app-main-85:/layout/activity_main.xml"
     },
     {
-        "merged": "com.clipboardai.app-merged_res-82:/layout_item_clipboard_glass.xml.flat",
-        "source": "com.clipboardai.app-main-84:/layout/item_clipboard_glass.xml"
+        "merged": "com.clipboardai.app-merged_res-83:/xml_accessibility_service_config.xml.flat",
+        "source": "com.clipboardai.app-main-85:/xml/accessibility_service_config.xml"
     }
 ]
